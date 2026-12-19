@@ -10,7 +10,7 @@ import sys
 import urllib.error
 import urllib.request
 
-REPO = "Vocadesk/embed-sdk"
+REPO = "callcat-ai/embed-sdk"
 version, sri = sys.argv[1], sys.argv[2]
 tag = f"v{version}"
 url = f"https://embed-cdn.callcat.ai/embed/v{version}/callcat.min.js"

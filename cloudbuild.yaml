@@ -6,7 +6,7 @@
 # (cloudbuild-release.yaml, embed/v{VERSION}/) are untouched.
 #
 # The publish step pushes to gh-pages with a GitHub token from Secret Manager (secret
-# `github-pages-token`, Contents: read/write on Vocadesk/embed-sdk); the build service account
+# `github-pages-token`, Contents: read/write on callcat-ai/embed-sdk); the build service account
 # needs roles/secretmanager.secretAccessor on it. (GITHUB_TOKEN only exists inside Actions.)
 steps:
   # Only vocommunicator talks to email/WhatsApp providers (vocagateway docs/designs/vocommunicator-all-comms, section 9).

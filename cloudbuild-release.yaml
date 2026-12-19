@@ -9,7 +9,7 @@
 # left empty they are not exported and the production defaults apply.
 #
 # Needs the Secret Manager secret `github-pages-token` (Contents: read/write on
-# Vocadesk/embed-sdk: pushes gh-pages and creates the Release); the build service account needs
+# callcat-ai/embed-sdk: pushes gh-pages and creates the Release); the build service account needs
 # roles/secretmanager.secretAccessor on it.
 substitutions:
   _SDK_BUILD_API_URL: ''
@@ -51,7 +51,7 @@ steps:
         <h1>callcat.ai embed-sdk</h1>
         <p>Versioned, immutable JS bundles served from this domain.</p>
         <p>Latest: <code>https://embed-cdn.callcat.ai/embed/v$${VERSION}/callcat.min.js (also published as vocadesk.min.js for older snippets)</code></p>
-        <p>Source: <a href="https://github.com/Vocadesk/embed-sdk">github.com/Vocadesk/embed-sdk</a></p>
+        <p>Source: <a href="https://github.com/callcat-ai/embed-sdk">github.com/callcat-ai/embed-sdk</a></p>
         HTML
         scripts/ci/publish-gh-pages.sh "v$${VERSION}" "Publish v$${VERSION}" /workspace/index.html
         python3 scripts/ci/github-release.py "$${VERSION}" "$${SRI}"
