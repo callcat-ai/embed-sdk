@@ -4,10 +4,10 @@
 # GitHub Pages serves that branch at cdn.vocadesk.com. Used by cloudbuild.yaml (staging) and
 # cloudbuild-release.yaml (versioned releases).
 #   usage: publish-gh-pages.sh <embed subdir, e.g. v0.staging or v1.2.3> <commit message> [index-html-file]
-# Needs GH_TOKEN (fine-grained token, Contents: read/write on Vocadesk/embed-sdk).
+# Needs GH_TOKEN (fine-grained token, Contents: read/write on callcat-ai/embed-sdk).
 set -euo pipefail
 SUBDIR="$1"; MESSAGE="$2"; INDEX="${3:-}"
-REPO_URL="${REPO_URL:-https://github.com/Vocadesk/embed-sdk.git}"  # override only for local tests
+REPO_URL="${REPO_URL:-https://github.com/callcat-ai/embed-sdk.git}"  # override only for local tests
 AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
 DIR="$(mktemp -d)"
 if git -c http.extraheader="$AUTH" clone -q --depth 1 --branch gh-pages "$REPO_URL" "$DIR" 2>/dev/null; then
