@@ -1,15 +1,15 @@
-// Widget strings for the nine supported languages. No i18n library — a plain
+// Widget strings for the ten supported languages. No i18n library — a plain
 // table keeps the bundle small. Wording is neutral and formal (vous / usted /
-// Lei / senhor-senhora / 您 / Вы); agents' language tags (en-GB, fr-FR, es-MX,
-// pt-BR, he-IL, ru-RU …) map by their primary subtag. Chinese is keyed by script,
+// Lei / senhor-senhora / 您 / Вы / jūs); agents' language tags (en-GB, fr-FR, es-MX,
+// pt-BR, he-IL, ru-RU, lv-LV …) map by their primary subtag. Chinese is keyed by script,
 // not by prefix: zh-CN -> zh-Hans, zh-TW -> zh-Hant (never Simplified).
 //
-// UNREVIEWED: the fr/es/it/pt/zh-Hans/zh-Hant/ru wording is agent-written and has
+// UNREVIEWED: the fr/es/it/pt/zh-Hans/zh-Hant/ru/lv wording is agent-written and has
 // not been checked by a native speaker yet.
 
 import type { ErrorCode } from "./types.js";
 
-export type Lang = "en" | "he" | "fr" | "es" | "it" | "pt" | "zh-Hans" | "zh-Hant" | "ru";
+export type Lang = "en" | "he" | "fr" | "es" | "it" | "pt" | "zh-Hans" | "zh-Hant" | "ru" | "lv";
 
 export interface Strings {
   // voice
@@ -225,6 +225,27 @@ const TABLE: Record<Lang, Strings> = {
     startNewChat: "Начать новый чат",
     busy: "Другой звонок уже идёт",
     noMic: "Микрофон не найден",
+  },
+  lv: {
+    startCall: "Sākt zvanu",
+    startAria: "Sākt balss zvanu",
+    allowMic: "Atļaujiet piekļuvi mikrofonam…",
+    micBlocked: "Mikrofons bloķēts — mēģināt vēlreiz",
+    connecting: "Savienojas…",
+    ending: "Beidz zvanu…",
+    ended: "Zvans beidzies",
+    generic: "Radās kļūda — mēģināt vēlreiz",
+    endCall: "Beigt zvanu",
+    chatWithUs: "Rakstiet mums",
+    closeChat: "Aizvērt tērzēšanu",
+    typeMessage: "Ierakstiet ziņojumu…",
+    send: "Sūtīt",
+    chatEnded: "Tērzēšana beigusies",
+    chatError: "Radās kļūda",
+    retry: "Mēģināt vēlreiz",
+    startNewChat: "Sākt jaunu tērzēšanu",
+    busy: "Jau notiek cits zvans",
+    noMic: "Mikrofons nav atrasts",
   },
 };
 

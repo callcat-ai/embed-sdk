@@ -4,7 +4,7 @@ import { mountShadow } from "../../src/ui/render";
 import { mountChatShadow } from "../../src/ui/render-chat";
 import { requestToken } from "../../src/api";
 
-const LANGS: Lang[] = ["en", "he", "fr", "es", "it", "pt", "zh-Hans", "zh-Hant", "ru"];
+const LANGS: Lang[] = ["en", "he", "fr", "es", "it", "pt", "zh-Hans", "zh-Hant", "ru", "lv"];
 
 /** The widget uses a closed shadow root; capture it so tests can look inside. */
 function captureShadow(): { root: () => ShadowRoot } {
@@ -64,7 +64,7 @@ describe("resolveLang / pickLang", () => {
   it.each([
     ["en-GB", "en"], ["he-IL", "he"], ["fr-FR", "fr"], ["it-IT", "it"],
     ["es-ES", "es"], ["es-MX", "es"], ["es-AR", "es"], ["es-CL", "es"],
-    ["pt-PT", "pt"], ["pt-BR", "pt"], ["pt_BR", "pt"], ["FR", "fr"],
+    ["pt-PT", "pt"], ["pt-BR", "pt"], ["pt_BR", "pt"], ["FR", "fr"], ["lv-LV", "lv"],
   ])("%s -> %s", (tag, lang) => expect(resolveLang(tag)).toBe(lang));
 
   it.each([undefined, null, "", "de-DE", "xx", "constructor", "toString"])("unsupported %p -> null", (tag) => {
