@@ -19,16 +19,16 @@ steps:
         git grep -nIE "(['\"](resend|node-mailjet|nodemailer|@sendgrid/[a-z-]+|postmark|mailgun(\.js)?)['\"])|api\.resend\.com|api\.mailjet\.com|['\"\`]whatsapp:|Content[S]id" -- ':!*.md' ':!docs/**' ':!**/*.spec.ts' ':!**/test*/**'; [ $$? -eq 1 ]
 
   - id: install
-    name: node:20
+    name: node:24
     entrypoint: npm
     args: ['ci']
   - id: test
-    name: node:20
+    name: node:24
     entrypoint: npm
     args: ['run', 'test']
     waitFor: ['install']
   - id: build
-    name: node:20
+    name: node:24
     entrypoint: bash
     waitFor: ['test']
     env:
@@ -40,7 +40,7 @@ steps:
         npm run build
         node scripts/check-size.mjs
   - id: publish
-    name: node:20
+    name: node:24
     entrypoint: bash
     waitFor: ['build']
     secretEnv: ['GH_TOKEN']

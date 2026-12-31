@@ -16,11 +16,11 @@ substitutions:
   _SDK_BUILD_WSS_URL: ''
 steps:
   - id: install
-    name: node:20
+    name: node:24
     entrypoint: npm
     args: ['ci']
   - id: build
-    name: node:20
+    name: node:24
     entrypoint: bash
     waitFor: ['install']
     args:

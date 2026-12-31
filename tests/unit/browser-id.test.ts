@@ -23,7 +23,8 @@ class MemoryStorage {
     return Array.from(this.store.keys())[i] ?? null;
   }
 }
-(globalThis as unknown as { localStorage: MemoryStorage }).localStorage = new MemoryStorage();
+// defineProperty: jsdom 31 exposes localStorage as a getter with no setter.
+Object.defineProperty(globalThis, "localStorage", { value: new MemoryStorage(), configurable: true });
 
 const mod = await import("../../src/browser-id.js");
 const { getBrowserId, _resetBrowserId } = mod;
